@@ -85,9 +85,25 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           alignment: Alignment.center,
           child: loadPowered(context),
         ),
-      Align(
-        alignment: Alignment.center,
-        child: loadLogo(),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 20, 12, 16),
+        child: Column(
+          children: [
+            const Icon(Icons.desktop_windows_outlined,
+                color: MyTheme.accent, size: 36),
+            const SizedBox(height: 8),
+            Text('NT Remote Pro',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700, color: MyTheme.accent)),
+            const SizedBox(height: 4),
+            Text('NT Informática e Tecnologia',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 4),
+            Text('Baseado no RustDesk',
+                style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
@@ -129,7 +145,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     return ChangeNotifierProvider.value(
       value: gFFI.serverModel,
       child: Container(
-        width: isIncomingOnly ? 280.0 : 200.0,
+        width: isIncomingOnly ? 280.0 : 250.0,
         color: Theme.of(context).colorScheme.background,
         child: Stack(
           children: [
@@ -239,7 +255,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           contentPadding: EdgeInsets.only(top: 10, bottom: 10),
                         ),
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 25,
+                          fontWeight: FontWeight.w600,
+                          color: MyTheme.accent,
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),
