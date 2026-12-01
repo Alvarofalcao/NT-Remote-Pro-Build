@@ -93,7 +93,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               borderRadius: BorderRadius.circular(12),
               child: Image.memory(base64Decode('UklGRgIEAABXRUJQVlA4IPYDAAAQFgCdASpWAGAAPqlIoEumJCMhqPGsSMAVCWYAwJ5GXb6v0rzy5C0LXbS89rZSb8xMrbnwkIizW2Pnj2HmtFTbr73OeGusn5oD6LV9ZL9RgX9LgU0XX2Ix6ZFa2vHSYpGGqqkmqTuMCRklmfbd76ZrDPB1T9PRj1UTpJleEUdYx3ZL/JnXnYZ2tX8sQnZ74NrdJG6mf5OPRAltm/jsWMJS9uyaZ7ePkZKl/MwhDev/L8/P2UAmWl+5gAD+9QIF/jUfw4fVpq2+0vTDpgUMKX/45FL9N7zhrtdLx099Ui0K9rWUr4Hhm4qlV2bEUXUwEPybvTRufubtBYxIzURVjcGGQPhjzG0TnIUHVr3B7ukiX2hbjqx+yULcJLYPsgTQq0CGOwfin3NoFmDMGlRkasJXcPz7Ait8ubpVzAA5mOeCnSfYEH3myl1/NilLft9ekUCUhbSYYLXo5rt37UrgYsPvIZSsigBMwbCPGsgOhNjolXDHnG9fTUPbY2xrf6GMlX4xi0f2xbvVS6cTMXl9a5NTT+zmtlQd2V5/f6XoxaoDL1+i9jotem9Jj/KPRBVxfjZwNEFwUKaX03UBLc74nFawn+3fkGIrxf0y7QPv1+2BE6ErE849O/uoYlJH34qneGpMpoXpMDQi+Hh3jbvyHRs/RkdN2jiZHUOxrO/U04BxpS9/cqjIyv+XBF2uPspCpvY5zb7DdeFzcM4hrTMIREc6Gclcj3d2FMzzvs6wsta9NkxuplhObOM9BezU+E7qzL3+rOmOEX//VrZXdkXH+uAOEGcypFK1k8WgDdfxcrdJ3sWqzolZLyvYpTQXK8ejjabbURLme6yLDhrlgU2fB5DEHhEdOiVV8imDjdHVDuaC4/0287cegpQckNpTBeeW2qUIo+qBKvgyKORtkpd48gG+WWrJfszjHUAdbBbVPwd2I6THXPPuDNr/SK7gc5xvS4dHN92HNYmTsiVXJW5LmmoZ/XwNev1GuVbA+bKeSFedRGVISIvgicCRkn4t/ZsADqEQkT03n7lYzfYw5m9PrdEA6m9LIbtccGfasVKF5LgpJ28qpvE7nkrCX9JnoGjRekrneR8Oh+BS6JIg7c/RfL0HjyXJ13urAOMPh2LwA1XWL39aU2VcybdKezv2iBSeEfF+7gQWO8MEYyV8mAKRnh6LuGdGpfoNEaBUJmqBag1DBMDO1AmLCG53+F04SZOQRMcNKPJCO99jCVAWh2enb6lcvVwvnPm86Vl5BQaa/dVquvxL22htE6UrF3U1A2XfapaB00GSijQ5+NtN4xvypz4t+6g9fFW0N10jEVlg7wt8u0/DQqvJyAEVfCU4nyavAPqQK1ygAAA='),
                   width: 76, height: 76, fit: BoxFit.contain,
-                  semanticLabel: 'NT Informática e Tecnologia'),
+                  semanticLabel: 'NT Informática e Tecnologia',
+                  errorBuilder: (context, error, stackTrace) => const Icon(
+                    Icons.desktop_windows_outlined,
+                    color: MyTheme.accent, size: 64)),
             ),
             const SizedBox(height: 8),
             Text('NT Remote Pro',
@@ -155,14 +158,15 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           children: [
             Column(
               children: [
-                SingleChildScrollView(
-                  controller: _leftPaneScrollController,
-                  child: Column(
-                    key: _childKey,
-                    children: children,
+                Expanded(
+                  child: SingleChildScrollView(
+                    controller: _leftPaneScrollController,
+                    child: Column(
+                      key: _childKey,
+                      children: children,
+                    ),
                   ),
-                ),
-                Expanded(child: Container())
+                )
               ],
             ),
             if (isOutgoingOnly)
@@ -651,8 +655,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
+                  Color(0xFF174A83),
+                  Color(0xFF176BA6),
                 ],
               )),
               padding: EdgeInsets.all(20),
@@ -694,8 +698,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                       text: translate(btnText),
                                       textColor: Colors.white,
                                       borderColor: Colors.white,
-                                      textSize: 20,
-                                      radius: 10,
+                                      textSize: 15,
+                                      radius: 8,
                                       onTap: onPressed,
                                     )
                                   ])
