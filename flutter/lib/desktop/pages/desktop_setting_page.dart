@@ -1931,6 +1931,16 @@ class _NetworkState extends State<_Network> with AutomaticKeepAliveClientMixin {
                   title: 'ID/Relay Server',
                   onTap: () => showServerSettings(gFFI.dialogManager, setState),
                 ),
+              if (!hideServer)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                  child: Text(
+                    'Servidor próprio NT: configure o servidor ID (HBBS), '
+                    'o relay (HBBR) e a chave pública fornecida pelo administrador. '
+                    'Não utilize chaves privadas neste campo.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
               if (!hideProxy && !hideServer) divider,
               if (!hideProxy)
                 listTile(
