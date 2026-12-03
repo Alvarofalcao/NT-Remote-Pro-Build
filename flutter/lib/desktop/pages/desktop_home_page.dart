@@ -115,6 +115,27 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly) buildPasswordBoard(context),
+      if (!isOutgoingOnly &&
+          DesktopSettingPage.tabKeys.contains(SettingsTabKey.safety))
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: OutlinedButton.icon(
+            icon: const Icon(Icons.lock_outline, size: 18),
+            label: const Text('Acesso não supervisionado'),
+            onPressed: () =>
+                DesktopSettingPage.switch2page(SettingsTabKey.safety),
+          ),
+        ),
+      if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.network))
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: TextButton.icon(
+            icon: const Icon(Icons.network_check, size: 18),
+            label: const Text('Configurações de rede'),
+            onPressed: () =>
+                DesktopSettingPage.switch2page(SettingsTabKey.network),
+          ),
+        ),
       FutureBuilder<Widget>(
         future: Future.value(
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
@@ -498,7 +519,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     if (isWindows && !bind.isDisableInstallation()) {
       if (!bind.mainIsInstalled()) {
         return buildInstallCard(
-            "", bind.isOutgoingOnly() ? "" : "install_tip", "Install",
+            "NT Remote Pro", bind.isOutgoingOnly() ? "" : "install_tip", "Install",
             () async {
           await rustDeskWinManager.closeAllSubWindows();
           bind.mainGotoInstall();
