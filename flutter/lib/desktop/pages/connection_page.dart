@@ -11,6 +11,7 @@ import 'package:flutter_hbb/desktop/widgets/popup_menu.dart';
 import 'package:flutter_hbb/models/state_model.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:flutter_hbb/models/peer_model.dart';
 
@@ -41,12 +42,9 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
   double? get height => bind.isIncomingOnly() ? null : em * 3;
 
   void onUsePublicServerGuide() {
-    const url = "https://rustdesk.com/pricing";
-    canLaunchUrlString(url).then((can) {
-      if (can) {
-        launchUrlString(url);
-      }
-    });
+    if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.network)) {
+      DesktopSettingPage.switch2page(SettingsTabKey.network);
+    }
   }
 
   @override
@@ -173,8 +171,8 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
     if (!mounted || _statusRequestRunning) return;
     _statusRequestRunning = true;
     try {
-    final status =
-        jsonDecode(await bind.mainGetConnectStatus()) as Map<String, dynamic>;
+    final rawStatus = await bind.mainGetConnectStatus();
+    final status = jsonDecode(rawStatus) as Map<String, dynamic>;
     if (!mounted) return;
     final statusNum = status['status_num'] as int;
     if (statusNum == 0) {
@@ -193,6 +191,7 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
       stateGlobal.videoConnCount.value = status['video_conn_count'] as int;
     } catch (_) {}
     } catch (error) {
+      if (mounted) stateGlobal.svcStatus.value = SvcStatus.notReady;
       debugPrint('NT connection status query failed: $error');
     } finally {
       _statusRequestRunning = false;
@@ -393,7 +392,11 @@ class _ConnectionPageState extends State<ConnectionPage>
       bool isViewCamera = false,
       bool isTerminal = false,
       bool isTcpTunneling = false}) {
-    var id = _idController.id;
+    final id = _idController.id.trim();
+    if (id.isEmpty) {
+      _idFocusNode.requestFocus();
+      return;
+    }
     connect(context, id,
         isFileTransfer: isFileTransfer,
         isViewCamera: isViewCamera,
