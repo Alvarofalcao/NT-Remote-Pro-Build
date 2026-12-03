@@ -60,12 +60,36 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     super.build(context);
     final isIncomingOnly = bind.isIncomingOnly();
     return _buildBlock(
-        child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
       children: [
-        buildLeftPane(context),
-        if (!isIncomingOnly) const VerticalDivider(width: 1),
-        if (!isIncomingOnly) Expanded(child: buildRightPane(context)),
+        if (!isIncomingOnly)
+          Container(
+            height: 64,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(colors: [Color(0xFF071B36), Color(0xFF0759B8), Color(0xFF071B36)]),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.desktop_windows_outlined, color: Colors.white, size: 30),
+                const SizedBox(width: 12),
+                const Text('NT Desk — Professional Edition',
+                    style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.bold)),
+                const SizedBox(width: 20),
+                const Expanded(child: Text('Acesso remoto inteligente, seguro e sem fronteiras.',
+                    textAlign: TextAlign.center, overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: Colors.white, fontSize: 14))),
+              ],
+            ),
+          ),
+        Expanded(child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            buildLeftPane(context),
+            if (!isIncomingOnly) const VerticalDivider(width: 1),
+            if (!isIncomingOnly) Expanded(child: buildRightPane(context)),
+          ],
+        )),
       ],
     ));
   }
