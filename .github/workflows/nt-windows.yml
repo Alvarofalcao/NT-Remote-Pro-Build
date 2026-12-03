@@ -7,6 +7,9 @@ on:
       - '.github/workflows/nt-windows.yml'
       - 'flutter/lib/**'
       - 'flutter/windows/**'
+      - 'flutter/assets/**'
+      - 'src/**'
+      - 'res/msi/**'
   workflow_dispatch:
     inputs:
       upload-artifact:
@@ -543,10 +546,18 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force nt-output | Out-Null
+          $ErrorActionPreference = 'Stop'
           Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.exe nt-output/NTDesk.exe
+          Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.msi nt-output/NTDeskSetup.msi
+          Get-ChildItem nt-output -File | ForEach-Object {
+            $hash = Get-FileHash $_.FullName -Algorithm SHA256
+            "$($hash.Hash.ToLowerInvariant())  $($_.Name)"
+          } | Set-Content nt-output/SHA256SUMS.txt -Encoding ascii
+          Compress-Archive -Path nt-output/* -DestinationPath NTDesk-Windows-x64.zip
+          Move-Item NTDesk-Windows-x64.zip nt-output/
       - uses: actions/upload-artifact@v4
         if: env.UPLOAD_ARTIFACT == 'true'
         with:
           name: NT-Desk-Windows-x64
-          path: nt-output/NTDesk.exe
+          path: nt-output/
           if-no-files-found: error
