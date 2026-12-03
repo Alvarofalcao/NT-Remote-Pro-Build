@@ -10,7 +10,6 @@ import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/widgets/popup_menu.dart';
 import 'package:flutter_hbb/models/state_model.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:flutter_hbb/models/peer_model.dart';
@@ -166,32 +165,37 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
   }
 
   bool _statusRequestRunning = false;
+  int _consecutiveStatusFailures = 0;
 
-  updateStatus() async {
+  Future<void> updateStatus() async {
     if (!mounted || _statusRequestRunning) return;
     _statusRequestRunning = true;
     try {
-    final rawStatus = await bind.mainGetConnectStatus();
-    final status = jsonDecode(rawStatus) as Map<String, dynamic>;
-    if (!mounted) return;
-    final statusNum = status['status_num'] as int;
-    if (statusNum == 0) {
-      stateGlobal.svcStatus.value = SvcStatus.connecting;
-    } else if (statusNum == -1) {
-      stateGlobal.svcStatus.value = SvcStatus.notReady;
-    } else if (statusNum == 1) {
-      stateGlobal.svcStatus.value = SvcStatus.ready;
-    } else {
-      stateGlobal.svcStatus.value = SvcStatus.notReady;
-    }
-    final usingPublicServer = await bind.mainIsUsingPublicServer();
-    if (!mounted) return;
-    _svcIsUsingPublicServer.value = usingPublicServer;
-    try {
-      stateGlobal.videoConnCount.value = status['video_conn_count'] as int;
-    } catch (_) {}
+      final rawStatus = await bind.mainGetConnectStatus();
+      final status = jsonDecode(rawStatus) as Map<String, dynamic>;
+      if (!mounted) return;
+      final statusNum = status['status_num'];
+      stateGlobal.svcStatus.value = statusNum == 1
+          ? SvcStatus.ready
+          : statusNum == 0
+              ? SvcStatus.connecting
+              : SvcStatus.notReady;
+      _consecutiveStatusFailures = 0;
+      final count = status['video_conn_count'];
+      if (count is int) stateGlobal.videoConnCount.value = count;
+      // A failure querying server type must not invalidate connectivity.
+      try {
+        final usingPublicServer = await bind.mainIsUsingPublicServer();
+        if (mounted) _svcIsUsingPublicServer.value = usingPublicServer;
+      } catch (error) {
+        debugPrint('NT server type query failed: $error');
+      }
     } catch (error) {
-      if (mounted) stateGlobal.svcStatus.value = SvcStatus.notReady;
+      if (!mounted) return;
+      _consecutiveStatusFailures++;
+      if (_consecutiveStatusFailures >= 3) {
+        stateGlobal.svcStatus.value = SvcStatus.notReady;
+      }
       debugPrint('NT connection status query failed: $error');
     } finally {
       _statusRequestRunning = false;
