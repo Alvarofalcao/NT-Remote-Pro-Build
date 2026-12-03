@@ -8,3 +8,9 @@
 - Servidor próprio: template Docker e diagnóstico TCP disponíveis; VPS, DNS, chave e homologação pendentes.
 - Compilação atual não confirmada; nenhum binário novo validado nesta sessão.
 - Preservar autenticação, autorização, licenças e créditos upstream.
+
+## Compilação confirmada
+- Run 47217788823: cinco jobs concluídos com sucesso, incluindo Windows x64.
+- Artefato NT-Desk-Windows-x64: ID 15784255783, disponível e não expirado.
+- Download: https://github.com/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47217788823/artifacts/15784255783
+- Compilação aprovada não equivale a teste funcional de sessões, instalação ou segurança. Homologação Windows real pendente.
