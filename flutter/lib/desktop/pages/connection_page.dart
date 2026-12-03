@@ -312,11 +312,59 @@ class _ConnectionPageState extends State<ConnectionPage>
             Row(
               children: [
                 Flexible(child: _buildRemoteIDTextField(context)),
+                if (MediaQuery.of(context).size.width >= 1050)
+                  Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF062B59), Color(0xFF0759B8)],
+                        ),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(Icons.devices, size: 48, color: Colors.white),
+                          SizedBox(width: 20),
+                          Expanded(child: Text(
+                            'Acesse e gerencie seus computadores de qualquer lugar.',
+                            style: TextStyle(color: Colors.white, fontSize: 20,
+                              fontWeight: FontWeight.w600),
+                          )),
+                        ],
+                      ),
+                    ),
+                  ),
               ],
             ).marginOnly(top: 22),
             SizedBox(height: 12),
             Divider().paddingOnly(right: 12),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+              child: Row(children: [
+                const Icon(Icons.computer, color: MyTheme.accent),
+                const SizedBox(width: 8),
+                Text('Seus computadores',
+                  style: Theme.of(context).textTheme.titleLarge),
+              ]),
+            ),
             Expanded(child: PeerTabPage()),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Wrap(spacing: 12, runSpacing: 8, children: [
+                OutlinedButton.icon(
+                  onPressed: () => onConnect(isFileTransfer: true),
+                  icon: const Icon(Icons.folder_open),
+                  label: const Text('Transferir arquivos'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => onConnect(),
+                  icon: const Icon(Icons.desktop_windows),
+                  label: const Text('Conectar ao ID informado'),
+                ),
+              ]),
+            ),
           ],
         ).paddingOnly(left: 12.0)),
         if (!isOutgoingOnly) const Divider(height: 1),
