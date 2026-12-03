@@ -371,7 +371,41 @@ class _ConnectionPageState extends State<ConnectionPage>
                   style: Theme.of(context).textTheme.titleLarge),
               ]),
             ),
-            Expanded(child: PeerTabPage()),
+            Expanded(child: LayoutBuilder(builder: (context, constraints) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: PeerTabPage()),
+                  if (constraints.maxWidth >= 900)
+                    SizedBox(
+                      width: 240,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Column(
+                          children: [
+                            Card(child: Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  const Text('Ações rápidas', style: TextStyle(fontWeight: FontWeight.bold)),
+                                  OutlinedButton.icon(onPressed: () => _idFocusNode.requestFocus(),
+                                    icon: const Icon(Icons.desktop_windows), label: const Text('Acesso rápido')),
+                                  OutlinedButton.icon(onPressed: () => onConnect(isFileTransfer: true),
+                                    icon: const Icon(Icons.folder_open), label: const Text('Transferir arquivos')),
+                                  if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.network))
+                                    OutlinedButton.icon(onPressed: () => DesktopSettingPage.switch2page(SettingsTabKey.network),
+                                      icon: const Icon(Icons.dns_outlined), label: const Text('Servidor e conexão')),
+                                ],
+                              ),
+                            )),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            })),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               child: Wrap(spacing: 12, runSpacing: 8, children: [
