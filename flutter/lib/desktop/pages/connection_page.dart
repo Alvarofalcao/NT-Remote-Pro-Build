@@ -166,6 +166,7 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
 
   bool _statusRequestRunning = false;
   int _consecutiveStatusFailures = 0;
+  DateTime? _lastServerTypeCheck;
 
   Future<void> updateStatus() async {
     if (!mounted || _statusRequestRunning) return;
@@ -184,11 +185,16 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
       final count = status['video_conn_count'];
       if (count is int) stateGlobal.videoConnCount.value = count;
       // A failure querying server type must not invalidate connectivity.
-      try {
-        final usingPublicServer = await bind.mainIsUsingPublicServer();
-        if (mounted) _svcIsUsingPublicServer.value = usingPublicServer;
-      } catch (error) {
-        debugPrint('NT server type query failed: $error');
+      final now = DateTime.now();
+      if (_lastServerTypeCheck == null ||
+          now.difference(_lastServerTypeCheck!).inSeconds >= 15) {
+        _lastServerTypeCheck = now;
+        try {
+          final usingPublicServer = await bind.mainIsUsingPublicServer();
+          if (mounted) _svcIsUsingPublicServer.value = usingPublicServer;
+        } catch (error) {
+          debugPrint('NT server type query failed: $error');
+        }
       }
     } catch (error) {
       if (!mounted) return;
