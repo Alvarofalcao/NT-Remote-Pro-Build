@@ -1096,7 +1096,8 @@ class FfiModel with ChangeNotifier {
       _timer = Timer(Duration(seconds: _reconnects), () {
         reconnect(dialogManager, sessionId, false);
       });
-      _reconnects *= 2;
+      // Keep automatic retries responsive without unbounded exponential delays.
+      _reconnects = min(_reconnects * 2, 30);
     } else {
       _reconnects = 1;
       _offlineReconnectStartTime = null;
