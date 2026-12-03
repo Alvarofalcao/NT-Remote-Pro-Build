@@ -122,7 +122,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                     color: MyTheme.accent, size: 64)),
             ),
             const SizedBox(height: 8),
-            Text('NT Remote Pro',
+            Text('NT Desk',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700, color: Colors.white)),
             const SizedBox(height: 4),
@@ -130,7 +130,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Colors.white, fontSize: 12)),
             const SizedBox(height: 4),
-            const Text('Baseado no RustDesk',
+            const Text('Professional Edition',
                 style: TextStyle(color: Colors.white70, fontSize: 11)),
           ],
         ),
@@ -140,6 +140,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         _ntNavigation(Icons.settings_outlined, 'Configurações', SettingsTabKey.general),
       if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.about))
         _ntNavigation(Icons.info_outline, 'Sobre', SettingsTabKey.about),
+      const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Text('Acesso remoto inteligente, seguro e sem fronteiras.',
+          textAlign: TextAlign.center, style: TextStyle(fontSize: 12)),
+      ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly) buildPasswordBoard(context),
@@ -533,7 +538,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     if (isWindows && !bind.isDisableInstallation()) {
       if (!bind.mainIsInstalled()) {
         return buildInstallCard(
-            "NT Remote Pro", bind.isOutgoingOnly() ? "" : "install_tip", "Install",
+            "NT Desk", bind.isOutgoingOnly() ? "" : "install_tip", "Install",
             () async {
           await rustDeskWinManager.closeAllSubWindows();
           bind.mainGotoInstall();
