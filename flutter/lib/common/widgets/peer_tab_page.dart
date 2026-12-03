@@ -78,10 +78,11 @@ class _PeerTabPageState extends State<PeerTabPage>
 
   void _loadLocalOptions() {
     final uiType = bind.getLocalFlutterOption(k: kOptionPeerCardUiType);
-    if (uiType != '') {
-      peerCardUiType.value = int.parse(uiType) == 0
+    final savedUiType = int.tryParse(uiType);
+    if (savedUiType != null && savedUiType >= 0 && savedUiType <= 2) {
+      peerCardUiType.value = savedUiType == 0
           ? PeerUiType.grid
-          : int.parse(uiType) == 1
+          : savedUiType == 1
               ? PeerUiType.tile
               : PeerUiType.list;
     }
@@ -90,7 +91,8 @@ class _PeerTabPageState extends State<PeerTabPage>
   }
 
   Future<void> handleTabSelection(int tabIndex) async {
-    if (tabIndex < entries.length) {
+    if (tabIndex >= 0 && tabIndex < entries.length &&
+        gFFI.peerTabModel.visibleEnabledOrderedIndexs.contains(tabIndex)) {
       if (tabIndex != gFFI.peerTabModel.currentTab) {
         gFFI.peerTabModel.setCurrentTabCachedPeers([]);
       }
@@ -142,7 +144,7 @@ class _PeerTabPageState extends State<PeerTabPage>
         buildDefaultDragHandles: false,
         onReorder: model.reorder,
         scrollDirection: Axis.horizontal,
-        physics: NeverScrollableScrollPhysics(),
+        physics: const ClampingScrollPhysics(),
         children: model.visibleEnabledOrderedIndexs.map((t) {
           final selected = model.currentTab == t;
           final color = selected
@@ -170,8 +172,17 @@ class _PeerTabPageState extends State<PeerTabPage>
                         decoration: (hover.value
                             ? (selected ? decoBorder : deco)
                             : (selected ? decoBorder : null)),
-                        child: Icon(model.tabIcon(t), color: color)
-                            .paddingSymmetric(horizontal: 4),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(model.tabIcon(t), color: color, size: 18),
+                            if (isDesktop || isWebDesktop) ...[
+                              const SizedBox(width: 5),
+                              Text(model.tabTooltip(t),
+                                  style: TextStyle(color: color, fontSize: 12)),
+                            ],
+                          ],
+                        ).paddingSymmetric(horizontal: 6),
                       ).paddingSymmetric(horizontal: 4),
                       onTap: isOptionFixed(kOptionPeerTabIndex)
                           ? null
