@@ -14,3 +14,9 @@
 - Artefato NT-Desk-Windows-x64: ID 15784255783, disponível e não expirado.
 - Download: https://github.com/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47217788823/artifacts/15784255783
 - Compilação aprovada não equivale a teste funcional de sessões, instalação ou segurança. Homologação Windows real pendente.
+
+## Referência visual aprovada — painel azul corporativo
+- Cabeçalho horizontal (8a204893) e painel responsivo de ações rápidas (37d8843) implementados.
+- Preservados controles reais de conexão e transferência; não simular dispositivos, licenças, latência, criptografia ou histórico da imagem.
+- Pendente: mover ID/senha para cartão superior, menu lateral integral, grupos em tabela, histórico real, rodapé e logo oficial. Fidelidade visual ainda parcial.
+- Nova compilação disparada por push; validar resultado antes de publicar novos artefatos.
