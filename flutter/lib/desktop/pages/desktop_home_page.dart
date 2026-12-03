@@ -75,6 +75,22 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         block: _block, mask: true, use: canBeBlocked, child: child);
   }
 
+  Widget _ntNavigation(IconData icon, String label, SettingsTabKey page) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+      child: Material(
+        color: const Color(0xFF123F70),
+        borderRadius: BorderRadius.circular(8),
+        child: ListTile(
+          dense: true,
+          leading: Icon(icon, color: Colors.white, size: 20),
+          title: Text(label, style: const TextStyle(color: Colors.white)),
+          onTap: () => DesktopSettingPage.switch2page(page),
+        ),
+      ),
+    );
+  }
+
   Widget buildLeftPane(BuildContext context) {
     final isIncomingOnly = bind.isIncomingOnly();
     final isOutgoingOnly = bind.isOutgoingOnly();
@@ -86,8 +102,15 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           child: loadPowered(context),
         ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(12, 20, 12, 16),
-        child: Column(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            gradient: const LinearGradient(colors: [Color(0xFF062B59), Color(0xFF0759B8)]),
+          ),
+          child: Column(
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
@@ -101,17 +124,22 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             const SizedBox(height: 8),
             Text('NT Remote Pro',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700, color: MyTheme.accent)),
+                    fontWeight: FontWeight.w700, color: Colors.white)),
             const SizedBox(height: 4),
             Text('NT Informática e Tecnologia',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall),
+                style: const TextStyle(color: Colors.white, fontSize: 12)),
             const SizedBox(height: 4),
-            Text('Baseado no RustDesk',
-                style: Theme.of(context).textTheme.bodySmall),
+            const Text('Baseado no RustDesk',
+                style: TextStyle(color: Colors.white70, fontSize: 11)),
           ],
         ),
+        ),
       ),
+      if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.general))
+        _ntNavigation(Icons.settings_outlined, 'Configurações', SettingsTabKey.general),
+      if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.about))
+        _ntNavigation(Icons.info_outline, 'Sobre', SettingsTabKey.about),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly) buildPasswordBoard(context),
