@@ -27,3 +27,9 @@
 - Não registrar senhas, chaves privadas ou conteúdo de sessões nos relatórios.
 - Critério de aceitação: distinguir perda de sessão de falha do indicador; confirmar recuperação sem contornar autenticação ou revogação.
 - Reconexão automática e causa raiz continuam pendentes de evidência de execução.
+
+## Evolução da reconexão
+- Identificado mecanismo nativo de reconexão em flutter/lib/models/model.dart.
+- Intervalo exponencial limitado a 30 segundos (bb437141), preservando elegibilidade, cancelamento e autenticação existentes.
+- Testes pendentes: perda de rede, cancelamento pelo operador, revogação de acesso e recuperação após reinício.
+- Não confundir intervalo máximo entre tentativas com garantia de recuperação da sessão.
