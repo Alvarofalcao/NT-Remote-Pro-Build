@@ -1,4 +1,4 @@
-name: NT Remote Pro Windows x64
+name: NT Desk Windows x64
 
 on:
   push:
@@ -543,10 +543,10 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force nt-output | Out-Null
-          Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.exe nt-output/NTRemote.exe
+          Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.exe nt-output/NTDesk.exe
       - uses: actions/upload-artifact@v4
         if: env.UPLOAD_ARTIFACT == 'true'
         with:
-          name: NT-Remote-Pro-Windows-x64
-          path: nt-output/NTRemote.exe
+          name: NT-Desk-Windows-x64
+          path: nt-output/NTDesk.exe
           if-no-files-found: error
