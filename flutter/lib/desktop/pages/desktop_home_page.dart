@@ -84,7 +84,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         child: ListTile(
           dense: true,
           leading: Icon(icon, color: Colors.white, size: 20),
-          title: Text(label, style: const TextStyle(color: Colors.white)),
+          title: Text(label, style: const TextStyle(color: Colors.white, fontSize: 13)),
           onTap: () => DesktopSettingPage.switch2page(page),
         ),
       ),
@@ -145,25 +145,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       if (!isOutgoingOnly) buildPasswordBoard(context),
       if (!isOutgoingOnly &&
           DesktopSettingPage.tabKeys.contains(SettingsTabKey.safety))
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          child: OutlinedButton.icon(
-            icon: const Icon(Icons.lock_outline, size: 18),
-            label: const Text('Acesso não supervisionado'),
-            onPressed: () =>
-                DesktopSettingPage.switch2page(SettingsTabKey.safety),
-          ),
-        ),
+        _ntNavigation(Icons.lock_outline, 'Acesso não supervisionado', SettingsTabKey.safety),
       if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.network))
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          child: TextButton.icon(
-            icon: const Icon(Icons.network_check, size: 18),
-            label: const Text('Configurações de rede'),
-            onPressed: () =>
-                DesktopSettingPage.switch2page(SettingsTabKey.network),
-          ),
-        ),
+        _ntNavigation(Icons.network_check, 'Rede e servidores', SettingsTabKey.network),
+      if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.display))
+        _ntNavigation(Icons.monitor_outlined, 'Qualidade de imagem', SettingsTabKey.display),
       FutureBuilder<Widget>(
         future: Future.value(
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
