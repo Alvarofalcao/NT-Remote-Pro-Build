@@ -167,9 +167,15 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
     );
   }
 
+  bool _statusRequestRunning = false;
+
   updateStatus() async {
+    if (!mounted || _statusRequestRunning) return;
+    _statusRequestRunning = true;
+    try {
     final status =
         jsonDecode(await bind.mainGetConnectStatus()) as Map<String, dynamic>;
+    if (!mounted) return;
     final statusNum = status['status_num'] as int;
     if (statusNum == 0) {
       stateGlobal.svcStatus.value = SvcStatus.connecting;
@@ -180,10 +186,17 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
     } else {
       stateGlobal.svcStatus.value = SvcStatus.notReady;
     }
-    _svcIsUsingPublicServer.value = await bind.mainIsUsingPublicServer();
+    final usingPublicServer = await bind.mainIsUsingPublicServer();
+    if (!mounted) return;
+    _svcIsUsingPublicServer.value = usingPublicServer;
     try {
       stateGlobal.videoConnCount.value = status['video_conn_count'] as int;
     } catch (_) {}
+    } catch (error) {
+      debugPrint('NT connection status query failed: $error');
+    } finally {
+      _statusRequestRunning = false;
+    }
   }
 }
 
@@ -224,7 +237,7 @@ class _ConnectionPageState extends State<ConnectionPage>
     if (_idController.text.isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         final lastRemoteId = await bind.mainGetLastRemoteId();
-        if (lastRemoteId != _idController.id) {
+        if (mounted && lastRemoteId != _idController.id) {
           setState(() {
             _idController.id = lastRemoteId;
           });
