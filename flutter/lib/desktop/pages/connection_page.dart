@@ -360,7 +360,7 @@ class _ConnectionPageState extends State<ConnectionPage>
                     ),
                   ),
               ],
-            ).marginOnly(top: 22),
+            ).marginOnly(top: 8),
             SizedBox(height: 12),
             Divider().paddingOnly(right: 12),
             Padding(
@@ -487,10 +487,11 @@ class _ConnectionPageState extends State<ConnectionPage>
   Widget _buildRemoteIDTextField(BuildContext context) {
     var w = Container(
       width: 320 + 20 * 2,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 22),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(13)),
-          border: Border.all(color: Theme.of(context).colorScheme.background)),
+          color: Colors.white,
+          border: Border.all(color: const Color(0xFFD6E0EA))),
       child: Ink(
         child: Column(
           children: [
@@ -661,8 +662,9 @@ class _ConnectionPageState extends State<ConnectionPage>
               padding: const EdgeInsets.only(top: 13.0),
               child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                 SizedBox(
-                  height: 28.0,
+                  height: 36.0,
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0759B8), foregroundColor: Colors.white),
                     onPressed: () {
                       onConnect();
                     },
@@ -671,8 +673,8 @@ class _ConnectionPageState extends State<ConnectionPage>
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  height: 28.0,
-                  width: 28.0,
+                  height: 36.0,
+                  width: 36.0,
                   decoration: BoxDecoration(
                     border: Border.all(color: Theme.of(context).dividerColor),
                     borderRadius: BorderRadius.circular(8),
