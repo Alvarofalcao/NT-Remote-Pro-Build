@@ -613,6 +613,15 @@ jobs:
             Get-Content $msiLog -Tail 100
             throw "NT Desk MSI installation failed: $($install.ExitCode)"
           }
+          # Verify the installed service responds before removing it.
+          $installedHealthy = $false
+          for ($attempt = 0; $attempt -lt 12; $attempt++) {
+            Start-Sleep -Seconds 5
+            $probe = Start-Process (Resolve-Path ./rustdesk/rustdesk.exe).Path -ArgumentList '--nt-host-health' -PassThru
+            if (-not $probe.WaitForExit(10000)) { $probe.Kill(); continue }
+            if ($probe.ExitCode -eq 0) { $installedHealthy = $true; break }
+          }
+          if (-not $installedHealthy) { throw 'Installed host did not respond through authenticated IPC' }
           $uninstall = Start-Process msiexec.exe -ArgumentList "/x `"$msiPath`" /qn /norestart" -Wait -PassThru
           if ($uninstall.ExitCode -notin @(0,3010)) { throw "NT Desk MSI uninstall failed: $($uninstall.ExitCode)" }
           Get-ChildItem nt-output -File | ForEach-Object {
