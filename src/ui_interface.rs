@@ -611,8 +611,11 @@ pub fn is_installed_lower_version() -> bool {
     return false;
     #[cfg(windows)]
     {
+        if !crate::platform::windows::is_cur_exe_the_installed() {
+            return false;
+        }
         let b = crate::platform::windows::get_reg("BuildDate");
-        return crate::BUILD_DATE.cmp(&b).is_gt();
+        return !b.trim().is_empty() && crate::BUILD_DATE.cmp(&b).is_gt();
     }
 }
 
