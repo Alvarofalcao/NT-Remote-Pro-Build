@@ -1477,6 +1477,10 @@ async fn check_connect_status_(reconnect: bool, rx: mpsc::UnboundedReceiver<ipc:
                                     }
                                 }
                             }
+                            Ok(None) => {
+                                log::warn!("NT Desk IPC stream ended; reconnecting");
+                                break;
+                            }
                             _ => {}
                         }
                     }
@@ -1484,10 +1488,16 @@ async fn check_connect_status_(reconnect: bool, rx: mpsc::UnboundedReceiver<ipc:
                         allow_err!(c.send(&data).await);
                     }
                     _ = timer.tick() => {
-                        c.send(&ipc::Data::OnlineStatus(None)).await.ok();
+                        if let Err(err) = c.send(&ipc::Data::OnlineStatus(None)).await {
+                            log::warn!("NT Desk IPC status request failed: {}", err);
+                            break;
+                        }
                         c.send(&ipc::Data::Options(None)).await.ok();
                         c.send(&ipc::Data::Config(("id".to_owned(), None))).await.ok();
-                        c.send(&ipc::Data::Config(("temporary-password".to_owned(), None))).await.ok();
+                        if let Err(err) = c.send(&ipc::Data::Config(("temporary-password".to_owned(), None))).await {
+                            log::warn!("NT Desk IPC password request failed: {}", err);
+                            break;
+                        }
                         #[cfg(feature = "flutter")]
                         c.send(&ipc::Data::VideoConnCount(None)).await.ok();
                         c.send(&ipc::Data::ControlPermissionsRemoteModify(None)).await.ok();
@@ -1497,6 +1507,8 @@ async fn check_connect_status_(reconnect: bool, rx: mpsc::UnboundedReceiver<ipc:
                 }
             }
         }
+        TEMPORARY_PASSWD.lock().unwrap().clear();
+        *OPTION_SYNCED.lock().unwrap() = false;
         if !reconnect {
             OPTIONS
                 .lock()
