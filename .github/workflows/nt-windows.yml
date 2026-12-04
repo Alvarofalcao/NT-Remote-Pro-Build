@@ -590,6 +590,21 @@ jobs:
               if ($name.EndsWith('.msi') -and $magic -ne 'D0-CF-11-E0-A1-B1-1A-E1') { throw 'Invalid MSI header' }
             } finally { $stream.Dispose() }
           }
+          # Launch the actual portable distribution before installing anything.
+          $portable = Start-Process (Resolve-Path nt-output/NTDesk.exe).Path -PassThru
+          try {
+            $healthy = $false
+            for ($attempt = 0; $attempt -lt 12; $attempt++) {
+              Start-Sleep -Seconds 5
+              $probe = Start-Process (Resolve-Path ./rustdesk/rustdesk.exe).Path -ArgumentList '--nt-host-health' -PassThru
+              if (-not $probe.WaitForExit(10000)) { $probe.Kill(); continue }
+              if ($probe.ExitCode -eq 0) { $healthy = $true; break }
+            }
+            if (-not $healthy) { throw 'Portable host did not provide ID and temporary password through IPC' }
+          } finally {
+            if (-not $portable.HasExited) { Stop-Process -Id $portable.Id -Force -ErrorAction SilentlyContinue }
+            Get-Process rustdesk -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          }
           # Validate installation before publishing the commercial package.
           $msiPath = (Resolve-Path nt-output/NTDeskSetup.msi).Path
           $msiLog = Join-Path $env:RUNNER_TEMP 'NTDesk-install.log'
