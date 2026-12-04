@@ -649,7 +649,13 @@ pub fn temporary_password() -> String {
         // Ensure the IPC synchronization worker starts even if the UI startup
         // status hook has not run yet. Never generate a separate UI password.
         start_option_status_sync();
-        return TEMPORARY_PASSWD.lock().unwrap().clone();
+        let cached = TEMPORARY_PASSWD.lock().unwrap().clone();
+        if !cached.is_empty() {
+            return cached;
+        }
+        // Query the authenticated daemon directly when background sync is not ready.
+        // Never substitute a locally generated credential.
+        return ipc::get_config("temporary-password").ok().flatten().unwrap_or_default();
     }
 }
 
