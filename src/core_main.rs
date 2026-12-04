@@ -472,6 +472,11 @@ pub fn core_main() -> Option<CoreMainAction> {
                 }
             }
             return None;
+        } else if args[0] == "--nt-host-health" {
+            // Local authenticated IPC probe; never print IDs or credentials.
+            let id_ok = crate::ipc::get_config("id").ok().flatten().map_or(false, |v| !v.trim().is_empty());
+            let password_ok = crate::ipc::get_config("temporary-password").ok().flatten().map_or(false, |v| !v.trim().is_empty());
+            std::process::exit(if id_ok && password_ok { 0 } else { 1 });
         } else if args[0] == "--get-id" {
             println!("{}", crate::ipc::get_id());
             return None;
