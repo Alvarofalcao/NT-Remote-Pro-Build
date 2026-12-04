@@ -577,6 +577,18 @@ jobs:
           $ErrorActionPreference = 'Stop'
           Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.exe nt-output/NTDesk.exe
           Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.msi nt-output/NTDeskSetup.msi
+          foreach ($name in @('NTDesk.exe','NTDeskSetup.msi')) {
+            $file = Get-Item (Join-Path nt-output $name)
+            if ($file.Length -lt 1024) { throw "Invalid distribution file: $name" }
+            $stream = [IO.File]::OpenRead($file.FullName)
+            try {
+              $header = New-Object byte[] 8
+              [void]$stream.Read($header,0,8)
+              $magic = [BitConverter]::ToString($header)
+              if ($name.EndsWith('.exe') -and -not $magic.StartsWith('4D-5A')) { throw 'Invalid PE header' }
+              if ($name.EndsWith('.msi') -and $magic -ne 'D0-CF-11-E0-A1-B1-1A-E1') { throw 'Invalid MSI header' }
+            } finally { $stream.Dispose() }
+          }
           Get-ChildItem nt-output -File | ForEach-Object {
             $hash = Get-FileHash $_.FullName -Algorithm SHA256
             "$($hash.Hash.ToLowerInvariant())  $($_.Name)"
