@@ -803,14 +803,25 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   @override
   void initState() {
     super.initState();
+    bool homePolling = false;
     _updateTimer = periodic_immediate(const Duration(seconds: 1), () async {
-      await gFFI.serverModel.fetchID();
-      final error = await bind.mainGetError();
+      if (!mounted || homePolling) return;
+      homePolling = true;
+      try {
+      try {
+        await gFFI.serverModel.fetchID().timeout(const Duration(seconds: 5));
+      } catch (_) {
+        debugPrint('NT Desk ID synchronization unavailable');
+      }
+      if (!mounted) return;
+      final error = await bind.mainGetError().timeout(const Duration(seconds: 5));
+      if (!mounted) return;
       if (systemError != error) {
         systemError = error;
         setState(() {});
       }
-      final v = await mainGetBoolOption(kOptionStopService);
+      final v = await mainGetBoolOption(kOptionStopService).timeout(const Duration(seconds: 5));
+      if (!mounted) return;
       if (v != svcStopped.value) {
         svcStopped.value = v;
         setState(() {});
@@ -850,6 +861,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           watchIsCanRecordAudio = false;
           setState(() {});
         }
+      }
+      } catch (_) {
+        debugPrint('NT Desk home service polling unavailable');
+      } finally {
+        homePolling = false;
       }
     });
     Get.put<RxBool>(svcStopped, tag: 'stop-service');
