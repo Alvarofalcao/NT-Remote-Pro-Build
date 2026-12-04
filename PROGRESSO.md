@@ -101,3 +101,9 @@
 - 6d467bcd: interface substitui senha antiga pelo estado de espera quando cache nativo está vazio. Não altera política de autenticação.
 - CI: [{"id":47325078839,"name":"NT Desk Windows x64 - 6d467bcdef94ce7d68dae3647edc76e3d4de9060","status":"queued","conclusion":null,"run_number":36,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47325078839/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47325078839/logs","workflow_id":437540615}].
 - Teste real Windows, servidor próprio, identidade visual e pacote comercial pendentes.
+
+## Senha ainda ausente — diagnóstico nativo
+- 03cd6880: proteção polling da tela inicial.
+- 60eb5eea: getter de senha inicializa worker IPC autoritativo mesmo sem hook de status. Não gera senha local fictícia.
+- CI: [].
+- Confirmar resposta IPC do daemon e autenticação em dois Windows; usuário ainda relata senha ausente.
