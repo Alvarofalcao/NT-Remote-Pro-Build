@@ -95,3 +95,9 @@
 - Run 33: quatro jobs aprovados, Windows em andamento, sem pacote final na consulta.
 - CI da nova revisão: [{"id":47318062714,"name":"NT Desk Windows x64 - 70d0ec47c31cb80ff711afba4bd3043e4a286448","status":"in_progress","conclusion":null,"run_number":34,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47318062714/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47318062714/logs","workflow_id":437540615}].
 - Geração nativa e fidelidade visual ainda não validadas; não liberar comercialmente.
+
+## Recuperação IPC e invalidação de senha
+- 7658ccac: reconexão nativa após EOF/falha de envio, limpeza de cache e estado de sincronização.
+- 6d467bcd: interface substitui senha antiga pelo estado de espera quando cache nativo está vazio. Não altera política de autenticação.
+- CI: [{"id":47325078839,"name":"NT Desk Windows x64 - 6d467bcdef94ce7d68dae3647edc76e3d4de9060","status":"queued","conclusion":null,"run_number":36,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47325078839/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47325078839/logs","workflow_id":437540615}].
+- Teste real Windows, servidor próprio, identidade visual e pacote comercial pendentes.
