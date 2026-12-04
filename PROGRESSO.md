@@ -89,3 +89,9 @@
 - b4141c81: restaurado MyTheme.lightTheme com extensões ColorThemeExtension e TabbarTheme usadas pela lista de computadores. Possível causa da área cinza; confirmar em execução.
 - CI: [{"id":47316788856,"name":"NT Desk Windows x64 - b4141c810b4302e94000aceede45617befbcf1ec","status":"queued","conclusion":null,"run_number":33,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47316788856/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47316788856/logs","workflow_id":437540615}].
 - Não houve teste Windows; senha nativa, servidor, ícone e fidelidade visual seguem pendentes.
+
+## Proteção de credenciais na interface
+- 70d0ec47: não copiar placeholder de geração ou marcador de senha desativada; mensagem de espera explícita.
+- Run 33: quatro jobs aprovados, Windows em andamento, sem pacote final na consulta.
+- CI da nova revisão: [{"id":47318062714,"name":"NT Desk Windows x64 - 70d0ec47c31cb80ff711afba4bd3043e4a286448","status":"in_progress","conclusion":null,"run_number":34,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47318062714/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47318062714/logs","workflow_id":437540615}].
+- Geração nativa e fidelidade visual ainda não validadas; não liberar comercialmente.
