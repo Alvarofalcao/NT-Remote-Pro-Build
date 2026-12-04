@@ -965,7 +965,14 @@ async fn handle(data: Data, stream: &mut Connection) {
                 if name == "id" {
                     value = Some(Config::get_id());
                 } else if name == "temporary-password" {
-                    value = Some(password::temporary_password());
+                    let mut current = password::temporary_password();
+                    if current.is_empty() {
+                        // Recover an uninitialized credential in the authoritative host.
+                        // The existing password module retains control of generation policy.
+                        password::update_temporary_password();
+                        current = password::temporary_password();
+                    }
+                    value = Some(current);
                 } else if name == "permanent-password-storage-and-salt" {
                     let (storage, salt) = Config::get_local_permanent_password_storage_and_salt();
                     value = Some(storage + "\n" + &salt);
