@@ -1,6 +1,8 @@
-name: NT Remote Pro Windows x64
+name: NT Desk clean baseline Windows x64
 
 on:
+  push:
+    branches: ['ntdesk/rebuild-clean']
   workflow_dispatch:
     inputs:
       upload-artifact:
@@ -532,13 +534,20 @@ jobs:
           path: ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi
           if-no-files-found: error
 
-      - name: Upload portable NT build
+      - name: Package clean baseline for testing
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force nt-output | Out-Null
-          Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.exe nt-output/NTRemote.exe
+          Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.exe nt-output/NTDesk.exe
+          Copy-Item ./SignOutput/rustdesk-${{ env.VERSION }}-x86_64.msi nt-output/NTDeskSetup.msi
+          'BASELINE ONLY - remote session and branding not yet validated' | Set-Content nt-output/STATUS.txt
+          Get-ChildItem nt-output -File | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash)  $($_.Name)"
+          } | Set-Content nt-output/SHA256SUMS.txt
+          Compress-Archive -Path nt-output/* -DestinationPath NTDesk-Baseline.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: NT-Remote-Pro-Windows-x64
-          path: nt-output/NTRemote.exe
+          name: NTDesk-Clean-Baseline
+          path: NTDesk-Baseline.zip
           if-no-files-found: error
