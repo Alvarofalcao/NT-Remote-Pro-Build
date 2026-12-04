@@ -299,6 +299,34 @@ jobs:
         shell: bash
         run: echo "SODIUM_LIB_DIR=$VCPKG_ROOT/installed/${{ matrix.job.vcpkg-triplet }}/lib" >> "$GITHUB_ENV"
 
+      - name: Apply NT Desk icon before resource compilation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $png = [Convert]::FromBase64String('iVBORw0KGgoAAAANSUhEUgAAACAAAAAfBAMAAAB0eNK/AAAAMFBMVEUDJFsBDzEIWJwIm9uyzORdc5SdttDU4ewBO4cEBgpuiKkdTnCYpLQCdMoP1vBlpdBeCGxWAAAAEHRSTlP3+Pn8/fz9/fgE/fz9/fz8Qpyn4QAAAX5JREFUeJxlkTFIW2EcxH//f788tJHm+7pJh773Qe0UFZwLDk51sYMi1CEdTJZCS6eOcXFOR6Gggi1FEZPSpa2DziJaOicRCp3UPjGpD2t8HWJF6G13B3cHJwuU8FB8DcACSsl7CBIAKKFnCgTT5a7ASyWEoPCPO8yrMCiQXHNrgiJJmcyLfTS8PNo6u7KCKoA+c9YA+oGL9iQ8nQAxwINddgF2EBsDrIyM1L0vM0s87Ew3o41ZAmqNUwWq3BYfhVTsxoE1AKv8LnY+U6XRAaDl/eNyBt7pceQUfIFMfu8erPd1YgzZnBZutb8fwGF9AAxJfDmf+AYqrQFAJH/68xEa9lY4iQBjcc0ibM5PMQMgTqLFQWeGHr7vTlTS+qDL1rx86QriuIHYYuDr2Ez2/GOuCQIorLVNZjT3bfnk7p1oKRXJPT8f//T2/o8wtvtDzVSh9aTyJ83auGdvGOCN3e6rbdl8qGHeq/RLZe5mDYn0Jhb4dfVLGgPOXvvC//gLACVvsBEazHUAAAAASUVORK5CYII=')
+          $stream = [IO.MemoryStream]::new()
+          $writer = [IO.BinaryWriter]::new($stream)
+          $writer.Write([uint16]0)
+          $writer.Write([uint16]1)
+          $writer.Write([uint16]1)
+          $writer.Write([byte]32)
+          $writer.Write([byte]31)
+          $writer.Write([byte]0)
+          $writer.Write([byte]0)
+          $writer.Write([uint16]1)
+          $writer.Write([uint16]32)
+          $writer.Write([uint32]$png.Length)
+          $writer.Write([uint32]22)
+          $writer.Write($png)
+          $writer.Flush()
+          $ico = $stream.ToArray()
+          [IO.File]::WriteAllBytes((Join-Path $PWD 'flutter/windows/runner/resources/app_icon.ico'), $ico)
+          foreach ($p in @('flutter/assets/icon.ico','res/icon.ico')) {
+            if (Test-Path $p) { [IO.File]::WriteAllBytes((Join-Path $PWD $p), $ico) }
+          }
+          foreach ($p in @('flutter/assets/icon.png','flutter/assets/logo.png','flutter/assets/logo_light.png','flutter/assets/logo_dark.png')) {
+            if (Test-Path $p) { [IO.File]::WriteAllBytes((Join-Path $PWD $p), $png) }
+          }
       - name: Build rustdesk
         run: |
           # Windows: build RustDesk
