@@ -247,7 +247,7 @@ class _ConnectionPageState extends State<ConnectionPage>
     if (_idController.text.isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         final lastRemoteId = await bind.mainGetLastRemoteId();
-        if (mounted && lastRemoteId != _idController.id) {
+        if (mounted && _idController.id.isEmpty && lastRemoteId.replaceAll(' ', '') != gFFI.serverModel.serverId.text.replaceAll(' ', '')) {
           setState(() {
             _idController.id = lastRemoteId;
           });
@@ -376,7 +376,7 @@ class _ConnectionPageState extends State<ConnectionPage>
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: PeerTabPage()),
+                  Expanded(child: Container(color: Colors.white, child: PeerTabPage())),
                   if (constraints.maxWidth >= 900)
                     SizedBox(
                       width: 240,
@@ -440,6 +440,10 @@ class _ConnectionPageState extends State<ConnectionPage>
     final id = _idController.id.trim();
     if (id.isEmpty) {
       _idFocusNode.requestFocus();
+      return;
+    }
+    if (id.replaceAll(' ', '') == gFFI.serverModel.serverId.text.replaceAll(' ', '')) {
+      showToast('Informe o ID de outro computador.');
       return;
     }
     connect(context, id,
