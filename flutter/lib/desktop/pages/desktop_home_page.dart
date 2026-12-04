@@ -443,7 +443,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               valueListenable: model.serverPasswd,
               builder: (context, value, _) => SelectableText(
                 !showOneTime ? 'Desativada pelo modo de autenticação' :
-                  value.text.isEmpty ? 'Aguardando senha...' : value.text,
+                  value.text.isEmpty || value.text == translate('Generating ...') ? 'Aguardando serviço remoto...' : value.text,
                 style: const TextStyle(color: Color(0xFF172B45), fontSize: 18),
               ),
             )),
@@ -455,7 +455,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             if (showOneTime) IconButton(
               tooltip: 'Copiar senha',
               onPressed: () {
-                if (model.serverPasswd.text.isNotEmpty) {
+                if (model.serverPasswd.text.isNotEmpty && model.serverPasswd.text != translate('Generating ...') && model.serverPasswd.text != '-') {
                   Clipboard.setData(ClipboardData(text: model.serverPasswd.text));
                   showToast(translate('Copied'));
                 }
