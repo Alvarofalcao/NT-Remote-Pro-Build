@@ -149,9 +149,18 @@ class ServerModel with ChangeNotifier {
     }
     */
 
+    bool polling = false;
     timerCallback() async {
+      if (polling) return;
+      polling = true;
+      try {
+      try {
+        await updatePasswordModel().timeout(const Duration(seconds: 5));
+      } catch (_) {
+        debugPrint('NT password synchronization unavailable');
+      }
       final connectionStatus =
-          jsonDecode(await bind.mainGetConnectStatus()) as Map<String, dynamic>;
+          jsonDecode(await bind.mainGetConnectStatus().timeout(const Duration(seconds: 5))) as Map<String, dynamic>;
       final statusNum = connectionStatus['status_num'] as int;
       if (statusNum != _connectStatus) {
         _connectStatus = statusNum;
@@ -177,7 +186,11 @@ class ServerModel with ChangeNotifier {
         }
       }
 
-      updatePasswordModel();
+      } catch (_) {
+        debugPrint('NT service polling unavailable');
+      } finally {
+        polling = false;
+      }
     }
 
     if (!isTest) {
@@ -224,7 +237,7 @@ class ServerModel with ChangeNotifier {
     notifyListeners();
   }
 
-  updatePasswordModel() async {
+  Future<void> updatePasswordModel() async {
     var update = false;
     final temporaryPassword = await bind.mainGetTemporaryPassword();
     final verificationMethod =
