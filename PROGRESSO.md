@@ -121,3 +121,9 @@
 - 7c2fedd2: destino remoto inicialmente vazio, sem corrida com sincronização do ID local.
 - Build 40 concluída; alterações posteriores ainda sem homologação funcional.
 - CI: [{"id":47397601285,"name":"NT Desk Windows x64 - 7c2fedd21e1e95a0286dbd12ac5cd95326e29bbe","status":"queued","conclusion":null,"run_number":44,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47397601285/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47397601285/logs","workflow_id":437540615}].
+
+## Recuperação de sincronização IPC
+- d045383c: consulta direta da senha ao daemon quando cache vazio.
+- f5d83361: timeout de 10 segundos sem resposta de status, reconexão e limpeza de cache pelo fluxo existente.
+- CI: [{"id":47399511213,"name":"NT Desk Windows x64 - f5d8336133a6d3a471e4e4b9d6cdc1186698e5bf","status":"in_progress","conclusion":null,"run_number":46,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47399511213/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47399511213/logs","workflow_id":437540615}].
+- Pendente: comprovar senha, sessão remota e instalação em Windows real; não homologado.
