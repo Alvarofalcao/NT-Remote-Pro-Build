@@ -32,3 +32,8 @@
 - ICO multirresolução gerado localmente (16–256 px); transferência binária exata ao GitHub ainda pendente, conector de conteúdo textual não recebe arquivo local.
 - 8abb1dab: cabeçalho com recurso de imagem, título em duas linhas, rodapé corporativo e reatividade do cartão de instalação.
 - Fidelidade integral, grupos, histórico e testes Windows pendentes. Não publicar ZIP anterior como versão nova.
+
+## Validação de distribuição
+- 83bafc9: validação de tamanho e cabeçalhos PE/MSI antes de gerar checksums e ZIP.
+- Estado consultado do workflow: []. Lista vazia não comprova execução nem falha.
+- Testes funcionais Windows, servidor ativo e integração integral do ícone continuam pendentes.
