@@ -295,7 +295,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   buildRightPane(BuildContext context) {
     return Theme(
-      data: ThemeData.light().copyWith(colorScheme: const ColorScheme.light(primary: Color(0xFF0759B8), surface: Colors.white)),
+      data: MyTheme.lightTheme.copyWith(colorScheme: MyTheme.lightTheme.colorScheme.copyWith(primary: const Color(0xFF0759B8), surface: Colors.white)),
       child: Builder(builder: (context) => Container(
       color: const Color(0xFFF1F6FB),
       child: Column(children: [
