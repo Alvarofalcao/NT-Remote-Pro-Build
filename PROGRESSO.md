@@ -127,3 +127,10 @@
 - f5d83361: timeout de 10 segundos sem resposta de status, reconexão e limpeza de cache pelo fluxo existente.
 - CI: [{"id":47399511213,"name":"NT Desk Windows x64 - f5d8336133a6d3a471e4e4b9d6cdc1186698e5bf","status":"in_progress","conclusion":null,"run_number":46,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47399511213/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47399511213/logs","workflow_id":437540615}].
 - Pendente: comprovar senha, sessão remota e instalação em Windows real; não homologado.
+
+## Validação obrigatória da distribuição Windows
+- 60f43c5e: diagnóstico --nt-host-health, sem expor credenciais.
+- 96c8dcbb: teste do portátil antes da instalação.
+- a57a0451: teste IPC do serviço instalado antes da remoção.
+- CI: [].
+- Testes ainda não comprovados; sessão entre dois computadores e identidade visual pendentes.
