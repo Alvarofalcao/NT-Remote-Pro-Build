@@ -20,3 +20,9 @@
 - Preservados controles reais de conexão e transferência; não simular dispositivos, licenças, latência, criptografia ou histórico da imagem.
 - Pendente: mover ID/senha para cartão superior, menu lateral integral, grupos em tabela, histórico real, rodapé e logo oficial. Fidelidade visual ainda parcial.
 - Nova compilação disparada por push; validar resultado antes de publicar novos artefatos.
+
+## Correção de identidade visual
+- Usuário confirmou ícone antigo e baixa fidelidade visual.
+- 13e26799: menu navy e cartão real de ID/senha no painel principal.
+- e8ffba6b: substituição de recursos de ícone antes da compilação; versão reduzida 32x31 da arte NT Desk, multirresolução e ícones de serviço ainda pendentes.
+- Validar layout, instalação, ícone Explorer e bandeja no Windows; não declarar fidelidade integral.
