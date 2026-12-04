@@ -59,3 +59,10 @@
 - Download: https://github.com/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47242759309/artifacts/15792749497
 - Digest do artefato informado pelo GitHub: sha256:1a107567a3319d91e4a03db384aba8c5b1ac3010370ce1d90e7225bc15b40579.
 - Conteúdo interno não inspecionado; testes funcionais, assinatura comercial, fidelidade visual e servidor ativo ainda pendentes.
+
+## Referências visuais obrigatórias atualizadas
+- Painel corporativo (segunda imagem) como referência principal; primeira imagem complementar para controles de conexão. Não utilizar screenshot como fundo.
+- 7f8c871d: cabeçalho 82px, slogan corporativo, identificação NT, sidebar gradiente adaptável, área operacional clara.
+- 1c3d9978: espaçamento e borda do cartão remoto, botões de 36px, ação azul; handlers preservados.
+- CI consultada: [{"id":47251499231,"status":"queued","conclusion":null}].
+- Não houve execução visual Windows nem captura comparativa. Grupos, histórico, modos de acesso, logo oficial, DPI e fidelidade pixel a pixel pendentes. Não declarar aceitação visual.
