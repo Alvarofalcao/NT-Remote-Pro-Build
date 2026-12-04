@@ -85,13 +85,39 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         Expanded(child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            buildLeftPane(context),
+            if (isIncomingOnly) buildLeftPane(context) else _ntCorporateSidebar(context),
             if (!isIncomingOnly) const VerticalDivider(width: 1),
             if (!isIncomingOnly) Expanded(child: buildRightPane(context)),
           ],
         )),
       ],
     ));
+  }
+
+  Widget _ntCorporateSidebar(BuildContext context) {
+    return Container(
+      width: 220,
+      color: const Color(0xFF071B36),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const ListTile(leading: Icon(Icons.home, color: Colors.white),
+            title: Text('Início', style: TextStyle(color: Colors.white)),
+            tileColor: Color(0xFF0759B8)),
+          if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.safety))
+            _ntNavigation(Icons.lock_outline, 'Acesso não supervisionado', SettingsTabKey.safety),
+          if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.general))
+            _ntNavigation(Icons.settings_outlined, 'Configurações', SettingsTabKey.general),
+          if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.network))
+            _ntNavigation(Icons.dns_outlined, 'Licença e servidor', SettingsTabKey.network),
+          if (DesktopSettingPage.tabKeys.contains(SettingsTabKey.about))
+            _ntNavigation(Icons.info_outline, 'Sobre', SettingsTabKey.about),
+          const Spacer(),
+          const Padding(padding: EdgeInsets.all(16), child: Text('NT Desk\nSua conexão sem fronteiras.',
+            style: TextStyle(color: Colors.white))),
+        ],
+      ),
+    );
   }
 
   Widget _buildBlock({required Widget child}) {
@@ -269,7 +295,28 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildRightPane(BuildContext context) {
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
-      child: ConnectionPage(),
+      child: Column(children: [
+        if (!bind.isOutgoingOnly())
+          ChangeNotifierProvider.value(
+            value: gFFI.serverModel,
+            child: Card(
+              margin: const EdgeInsets.all(12),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Column(children: [
+                  const Text('Seu computador (este dispositivo)', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Row(children: [
+                    Expanded(child: buildIDBoard(context)),
+                    Expanded(child: buildPasswordBoard(context)),
+                  ]),
+                  buildPresetPasswordWarning(),
+                ]),
+              ),
+            ),
+          ),
+        Expanded(child: ConnectionPage()),
+        if (!bind.isOutgoingOnly()) buildHelpCards(stateGlobal.updateUrl.value),
+      ]),
     );
   }
 
