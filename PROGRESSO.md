@@ -66,3 +66,9 @@
 - 1c3d9978: espaçamento e borda do cartão remoto, botões de 36px, ação azul; handlers preservados.
 - CI consultada: [{"id":47251499231,"status":"queued","conclusion":null}].
 - Não houve execução visual Windows nem captura comparativa. Grupos, histórico, modos de acesso, logo oficial, DPI e fidelidade pixel a pixel pendentes. Não declarar aceitação visual.
+
+## Revisão de regressões visuais
+- e3df679f: contexto Builder sob tema claro para controles locais; rodapé com textos flexíveis e ellipsis para evitar overflow horizontal.
+- Run 28: três jobs aprovados, bridge Flutter 3.44 em andamento; nenhum artefato final na consulta.
+- Nova revisão CI: [{"id":47252941961,"status":"queued","conclusion":null}].
+- Revisão estática apenas; execução Windows, comparação de screenshots, testes de sessão/instalação e identidade oficial pendentes.
