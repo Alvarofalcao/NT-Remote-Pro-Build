@@ -26,3 +26,9 @@
 - 13e26799: menu navy e cartão real de ID/senha no painel principal.
 - e8ffba6b: substituição de recursos de ícone antes da compilação; versão reduzida 32x31 da arte NT Desk, multirresolução e ícones de serviço ainda pendentes.
 - Validar layout, instalação, ícone Explorer e bandeja no Windows; não declarar fidelidade integral.
+
+## Referências oficiais atualizadas
+- Logo circular neon escolhida para ICO; logo quadrada complementar; painel azul como referência de layout.
+- ICO multirresolução gerado localmente (16–256 px); transferência binária exata ao GitHub ainda pendente, conector de conteúdo textual não recebe arquivo local.
+- 8abb1dab: cabeçalho com recurso de imagem, título em duas linhas, rodapé corporativo e reatividade do cartão de instalação.
+- Fidelidade integral, grupos, histórico e testes Windows pendentes. Não publicar ZIP anterior como versão nova.
