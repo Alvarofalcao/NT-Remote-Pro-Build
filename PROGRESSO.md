@@ -42,3 +42,9 @@
 - 5dcaa8c7: timeout de 5 s para status, 3 s para tipo de servidor e validação de status inteiro. Timeout não cancela necessariamente a operação nativa; validar chamadas pendentes em Windows.
 - CI consultada: []. Sem confirmação de novo artefato.
 - Prioridades restantes: homologação de sessões, integração do ICO oficial, fidelidade do painel, instalação e servidor próprio ativo.
+
+## Nova solicitação de compilação
+- e5fd0d59: alteração do workflow para disparo por push e identificação da revisão no nome da execução.
+- Consulta de execuções: []. Sem execução confirmada se lista vazia.
+- Conector não oferece workflow_dispatch; alternativa manual: Actions > NT Desk Windows x64 > Run workflow > ci/pin-external-downloads.
+- Não publicar novos binários até confirmação de sucesso e artefato.
