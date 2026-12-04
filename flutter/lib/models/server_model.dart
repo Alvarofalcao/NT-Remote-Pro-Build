@@ -266,9 +266,11 @@ class ServerModel with ChangeNotifier {
         _approveMode == 'click') {
       _serverPasswd.text = '-';
     } else {
-      if (_serverPasswd.text != temporaryPassword &&
-          temporaryPassword.isNotEmpty) {
-        _serverPasswd.text = temporaryPassword;
+      final displayedPassword = temporaryPassword.isEmpty
+          ? translate('Generating ...')
+          : temporaryPassword;
+      if (_serverPasswd.text != displayedPassword) {
+        _serverPasswd.text = displayedPassword;
       }
     }
     if (oldPwdText != _serverPasswd.text) {
