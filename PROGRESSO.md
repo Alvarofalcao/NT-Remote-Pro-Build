@@ -134,3 +134,9 @@
 - a57a0451: teste IPC do serviço instalado antes da remoção.
 - CI: [].
 - Testes ainda não comprovados; sessão entre dois computadores e identidade visual pendentes.
+
+## Correção do ciclo de vida IPC portátil
+- Build 49: compilação Rust, EXE e MSI aprovados; teste IPC portátil falhou.
+- b111e504: reparo do script duplicado e baseline de serviços.
+- 00ef321a: mantém runtime IPC GUI ativo após retorno do mediador; hipótese ainda não comprovada em Windows.
+- CI: [{"id":47410934128,"name":"NT Desk Windows x64 - 00ef321aa3972ef16647b9357f0d5a4617a19593","status":"in_progress","conclusion":null,"run_number":52,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47410934128/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47410934128/logs","workflow_id":437540615}].
