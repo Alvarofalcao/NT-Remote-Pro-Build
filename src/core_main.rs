@@ -171,7 +171,7 @@ pub fn core_main() -> Option<CoreMainAction> {
     }
     #[cfg(windows)]
     {
-        _is_quick_support |= !crate::platform::is_installed()
+        _is_quick_support |= !crate::platform::is_cur_exe_the_installed()
             && args.is_empty()
             && (is_quick_support_exe(&arg_exe)
                 || config::LocalConfig::get_option("pre-elevate-service") == "Y"
@@ -200,7 +200,7 @@ pub fn core_main() -> Option<CoreMainAction> {
     }
 
     #[cfg(windows)]
-    if !crate::platform::is_installed()
+    if !crate::platform::is_cur_exe_the_installed()
         && args.is_empty()
         && _is_quick_support
         && !_is_elevate
@@ -212,7 +212,7 @@ pub fn core_main() -> Option<CoreMainAction> {
         }
     }
     #[cfg(windows)]
-    if !crate::platform::is_installed() && (_is_elevate || _is_run_as_system) {
+    if !crate::platform::is_cur_exe_the_installed() && (_is_elevate || _is_run_as_system) {
         crate::platform::elevate_or_run_as_system(click_setup, _is_elevate, _is_run_as_system);
         return None;
     }
