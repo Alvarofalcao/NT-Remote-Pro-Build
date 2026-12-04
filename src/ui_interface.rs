@@ -1424,6 +1424,7 @@ async fn check_connect_status_(reconnect: bool, rx: mpsc::UnboundedReceiver<ipc:
     loop {
         if let Ok(mut c) = ipc::connect(1000, "").await {
             let mut timer = crate::rustdesk_interval(time::interval(time::Duration::from_secs(1)));
+            let mut last_status = std::time::Instant::now();
             loop {
                 tokio::select! {
                     res = c.next() => {
@@ -1459,6 +1460,7 @@ async fn check_connect_status_(reconnect: bool, rx: mpsc::UnboundedReceiver<ipc:
                                 video_conn_count = n;
                             }
                             Ok(Some(ipc::Data::OnlineStatus(Some((mut x, _c))))) => {
+                                last_status = std::time::Instant::now();
                                 if x > 0 {
                                     x = 1
                                 }
@@ -1502,6 +1504,10 @@ async fn check_connect_status_(reconnect: bool, rx: mpsc::UnboundedReceiver<ipc:
                         allow_err!(c.send(&data).await);
                     }
                     _ = timer.tick() => {
+                        if last_status.elapsed() > std::time::Duration::from_secs(10) {
+                            log::warn!("NT Desk IPC status response timed out; reconnecting");
+                            break;
+                        }
                         if let Err(err) = c.send(&ipc::Data::OnlineStatus(None)).await {
                             log::warn!("NT Desk IPC status request failed: {}", err);
                             break;
