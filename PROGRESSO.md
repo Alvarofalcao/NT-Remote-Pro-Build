@@ -78,3 +78,9 @@
 - a08ccaab5: substituição do campo de senha por SelectableText reativo ao controlador real; copiar, renovar e configurar autenticação; estado explícito quando desativada. Causa raiz ainda não comprovada.
 - Priorizar teste de senha e conexão antes de novas alterações cosméticas. Aceitação visual exige captura real comparada às referências.
 - CI: [{"id":47258549249,"status":"in_progress","conclusion":null}].
+
+## Correções após captura reprovada
+- 93b4ddd: sincronização de senha antes da consulta de status, proteção contra sobreposição e timeout; não comprova geração nativa.
+- f6872cb: evita preencher ID local como destino e bloqueia autoconexão no botão principal; superfície branca atrás da lista real, sem comprovar renderização.
+- CI: [].
+- Pendente diagnóstico nativo, captura Windows, logo, atualização e homologação integral. Não liberar comercialmente.
