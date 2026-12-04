@@ -680,6 +680,10 @@ pub async fn start_server(is_server: bool, no_server: bool) {
         if !crate::is_server() {
             if let Err(err) = start_gui_ipc().await {
                 log::error!("Local hosting unavailable: failed to start GUI IPC listener: {err:#}");
+                // A competing or shutting-down listener can temporarily own the pipe.
+                // Re-probe rather than permanently abandoning portable hosting.
+                hbb_common::sleep(2.0).await;
+                std::thread::spawn(|| start_server(false, false));
                 return;
             }
         }
