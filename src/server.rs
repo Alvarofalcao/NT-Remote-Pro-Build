@@ -741,6 +741,14 @@ pub async fn start_server(is_server: bool, no_server: bool) {
         crate::platform::try_kill_broker();
         #[cfg(feature = "hwcodec")]
         scrap::hwcodec::start_check_process();
+        #[cfg(windows)]
+        if !crate::is_server() {
+            // Keep the local IPC runtime alive even if rendezvous startup returns.
+            // Hosting credentials must remain available independently of network readiness.
+            crate::RendezvousMediator::start_all().await;
+            std::future::pending::<()>().await;
+            return;
+        }
         crate::RendezvousMediator::start_all().await;
     } else {
         match crate::ipc::connect(1000, "").await {
