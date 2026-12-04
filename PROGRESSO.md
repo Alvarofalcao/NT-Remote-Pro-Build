@@ -48,3 +48,8 @@
 - Consulta de execuções: []. Sem execução confirmada se lista vazia.
 - Conector não oferece workflow_dispatch; alternativa manual: Actions > NT Desk Windows x64 > Run workflow > ci/pin-external-downloads.
 - Não publicar novos binários até confirmação de sucesso e artefato.
+
+## Execução 26 confirmada
+- GitHub confirmou run 47242759309, revisão e5fd0d59, em andamento.
+- URL: https://github.com/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47242759309
+- Aguardar conclusão e verificar artefatos; não confundir compilação com homologação funcional.
