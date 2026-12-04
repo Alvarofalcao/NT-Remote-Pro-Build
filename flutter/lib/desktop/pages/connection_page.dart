@@ -172,10 +172,11 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
     if (!mounted || _statusRequestRunning) return;
     _statusRequestRunning = true;
     try {
-      final rawStatus = await bind.mainGetConnectStatus();
+      final rawStatus = await bind.mainGetConnectStatus().timeout(const Duration(seconds: 5));
       final status = jsonDecode(rawStatus) as Map<String, dynamic>;
       if (!mounted) return;
       final statusNum = status['status_num'];
+      if (statusNum is! int) throw const FormatException('Invalid connection status');
       stateGlobal.svcStatus.value = statusNum == 1
           ? SvcStatus.ready
           : statusNum == 0
@@ -190,7 +191,7 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
           now.difference(_lastServerTypeCheck!).inSeconds >= 15) {
         _lastServerTypeCheck = now;
         try {
-          final usingPublicServer = await bind.mainIsUsingPublicServer();
+          final usingPublicServer = await bind.mainIsUsingPublicServer().timeout(const Duration(seconds: 3));
           if (mounted) _svcIsUsingPublicServer.value = usingPublicServer;
         } catch (error) {
           debugPrint('NT server type query failed: $error');
