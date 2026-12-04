@@ -114,3 +114,10 @@
 - Screenshot do usuário confirma lista de computadores restaurada, senha ausente, status indisponível, aviso de atualização e identidade visual incompleta.
 - CI: [{"id":47386565314,"name":"NT Desk Windows x64 - eab43fb056d99595e715c3ad4579deda98dd7b9a","status":"in_progress","conclusion":null,"run_number":40,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47386565314/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47386565314/logs","workflow_id":437540615}].
 - Não homologado: teste Windows real e ZIP atualizado pendentes.
+
+## Correções posteriores à build 40
+- a9fb2f19: modo portátil baseado no executável atual.
+- 71f04984: evita aviso de atualização por metadados vazios ou execução portátil.
+- 7c2fedd2: destino remoto inicialmente vazio, sem corrida com sincronização do ID local.
+- Build 40 concluída; alterações posteriores ainda sem homologação funcional.
+- CI: [{"id":47397601285,"name":"NT Desk Windows x64 - 7c2fedd21e1e95a0286dbd12ac5cd95326e29bbe","status":"queued","conclusion":null,"run_number":44,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47397601285/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47397601285/logs","workflow_id":437540615}].
