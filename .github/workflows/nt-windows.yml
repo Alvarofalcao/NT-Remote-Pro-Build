@@ -590,6 +590,8 @@ jobs:
               if ($name.EndsWith('.msi') -and $magic -ne 'D0-CF-11-E0-A1-B1-1A-E1') { throw 'Invalid MSI header' }
             } finally { $stream.Dispose() }
           }
+          $existing = Get-CimInstance Win32_Service | Where-Object { $_.Name -in @('RustDesk','NTDesk') }
+          if ($existing) { throw 'Clean runner required: remote host service already exists' }
           # Launch the actual portable distribution before installing anything.
           $portable = Start-Process (Resolve-Path nt-output/NTDesk.exe).Path -PassThru
           try {
@@ -615,29 +617,7 @@ jobs:
           }
           # Confirm that MSI actually registered a service, not just returned success.
           $registered = Get-CimInstance Win32_Service | Where-Object {
-            $_.Name -match '^(RustDesk|NTDesk)          $installedHealthy = $false
-          for ($attempt = 0; $attempt -lt 12; $attempt++) {
-            Start-Sleep -Seconds 5
-            $probe = Start-Process (Resolve-Path ./rustdesk/rustdesk.exe).Path -ArgumentList '--nt-host-health' -PassThru
-            if (-not $probe.WaitForExit(10000)) { $probe.Kill(); continue }
-            if ($probe.ExitCode -eq 0) { $installedHealthy = $true; break }
-          }
-          if (-not $installedHealthy) { throw 'Installed host did not respond through authenticated IPC' }
-          $uninstall = Start-Process msiexec.exe -ArgumentList "/x `"$msiPath`" /qn /norestart" -Wait -PassThru
-          if ($uninstall.ExitCode -notin @(0,3010)) { throw "NT Desk MSI uninstall failed: $($uninstall.ExitCode)" }
-          Get-ChildItem nt-output -File | ForEach-Object {
-            $hash = Get-FileHash $_.FullName -Algorithm SHA256
-            "$($hash.Hash.ToLowerInvariant())  $($_.Name)"
-          } | Set-Content nt-output/SHA256SUMS.txt -Encoding ascii
-          Compress-Archive -Path nt-output/* -DestinationPath NTDesk-Windows-x64.zip
-          Move-Item NTDesk-Windows-x64.zip nt-output/
-      - uses: actions/upload-artifact@v4
-        if: env.UPLOAD_ARTIFACT == 'true'
-        with:
-          name: NT-Desk-Windows-x64
-          path: nt-output/
-          if-no-files-found: error
-
+            $_.Name -in @('RustDesk','NTDesk')
           }
           if (-not $registered) { throw 'MSI did not register the expected remote host service' }
           if (-not ($registered | Where-Object { $_.State -eq 'Running' })) {
