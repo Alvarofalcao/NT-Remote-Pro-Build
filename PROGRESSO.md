@@ -72,3 +72,9 @@
 - Run 28: três jobs aprovados, bridge Flutter 3.44 em andamento; nenhum artefato final na consulta.
 - Nova revisão CI: [{"id":47252941961,"status":"queued","conclusion":null}].
 - Revisão estática apenas; execução Windows, comparação de screenshots, testes de sessão/instalação e identidade oficial pendentes.
+
+## Regressão crítica relatada pelo usuário
+- Usuário informa senha de conexão ausente e interface divergente em todas as compilações testadas.
+- a08ccaab5: substituição do campo de senha por SelectableText reativo ao controlador real; copiar, renovar e configurar autenticação; estado explícito quando desativada. Causa raiz ainda não comprovada.
+- Priorizar teste de senha e conexão antes de novas alterações cosméticas. Aceitação visual exige captura real comparada às referências.
+- CI: [{"id":47258549249,"status":"in_progress","conclusion":null}].
