@@ -53,3 +53,9 @@
 - GitHub confirmou run 47242759309, revisão e5fd0d59, em andamento.
 - URL: https://github.com/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47242759309
 - Aguardar conclusão e verificar artefatos; não confundir compilação com homologação funcional.
+
+## Execução 26 concluída
+- Cinco jobs concluídos com sucesso; artefato NT-Desk-Windows-x64 ID 15792749497, 103552899 bytes, não expirado.
+- Download: https://github.com/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47242759309/artifacts/15792749497
+- Digest do artefato informado pelo GitHub: sha256:1a107567a3319d91e4a03db384aba8c5b1ac3010370ce1d90e7225bc15b40579.
+- Conteúdo interno não inspecionado; testes funcionais, assinatura comercial, fidelidade visual e servidor ativo ainda pendentes.
