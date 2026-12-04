@@ -590,6 +590,16 @@ jobs:
               if ($name.EndsWith('.msi') -and $magic -ne 'D0-CF-11-E0-A1-B1-1A-E1') { throw 'Invalid MSI header' }
             } finally { $stream.Dispose() }
           }
+          # Validate installation before publishing the commercial package.
+          $msiPath = (Resolve-Path nt-output/NTDeskSetup.msi).Path
+          $msiLog = Join-Path $env:RUNNER_TEMP 'NTDesk-install.log'
+          $install = Start-Process msiexec.exe -ArgumentList "/i `"$msiPath`" /qn /norestart /L*v `"$msiLog`"" -Wait -PassThru
+          if ($install.ExitCode -notin @(0,3010)) {
+            Get-Content $msiLog -Tail 100
+            throw "NT Desk MSI installation failed: $($install.ExitCode)"
+          }
+          $uninstall = Start-Process msiexec.exe -ArgumentList "/x `"$msiPath`" /qn /norestart" -Wait -PassThru
+          if ($uninstall.ExitCode -notin @(0,3010)) { throw "NT Desk MSI uninstall failed: $($uninstall.ExitCode)" }
           Get-ChildItem nt-output -File | ForEach-Object {
             $hash = Get-FileHash $_.FullName -Algorithm SHA256
             "$($hash.Hash.ToLowerInvariant())  $($_.Name)"
