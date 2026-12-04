@@ -476,7 +476,13 @@ pub fn core_main() -> Option<CoreMainAction> {
             // Local authenticated IPC probe; never print IDs or credentials.
             let id_ok = crate::ipc::get_config("id").ok().flatten().map_or(false, |v| !v.trim().is_empty());
             let password_ok = crate::ipc::get_config("temporary-password").ok().flatten().map_or(false, |v| !v.trim().is_empty());
-            std::process::exit(if id_ok && password_ok { 0 } else { 1 });
+            // Distinct exit codes expose only readiness, never credential values.
+            std::process::exit(match (id_ok, password_ok) {
+                (true, true) => 0,
+                (false, true) => 21,
+                (true, false) => 22,
+                (false, false) => 23,
+            });
         } else if args[0] == "--get-id" {
             println!("{}", crate::ipc::get_id());
             return None;
