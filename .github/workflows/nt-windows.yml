@@ -1,4 +1,5 @@
 name: NT Desk Windows x64
+run-name: NT Desk Windows x64 - ${{ github.sha }}
 
 on:
   push:
