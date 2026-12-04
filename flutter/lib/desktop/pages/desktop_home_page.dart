@@ -90,7 +90,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             if (!isIncomingOnly) Expanded(child: buildRightPane(context)),
           ],
         )),
-        if (!isIncomingOnly) Container(height: 32, color: const Color(0xFF071B36), padding: const EdgeInsets.symmetric(horizontal: 16), child: const Row(children: [Text('NT Desk — Professional Edition', style: TextStyle(color: Colors.white, fontSize: 11)), Spacer(), Text('NT Informática e Tecnologia  |  www.ntinformatica.com', style: TextStyle(color: Colors.white, fontSize: 11))])),
+        if (!isIncomingOnly) Container(height: 32, color: const Color(0xFF071B36), padding: const EdgeInsets.symmetric(horizontal: 16), child: const Row(children: [Expanded(child: Text('NT Desk — Professional Edition', overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: 11))), Expanded(child: Text('NT Informática e Tecnologia  |  www.ntinformatica.com', textAlign: TextAlign.right, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: 11)))])),
       ],
     ));
   }
@@ -296,7 +296,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildRightPane(BuildContext context) {
     return Theme(
       data: ThemeData.light().copyWith(colorScheme: const ColorScheme.light(primary: Color(0xFF0759B8), surface: Colors.white)),
-      child: Container(
+      child: Builder(builder: (context) => Container(
       color: const Color(0xFFF1F6FB),
       child: Column(children: [
         if (!bind.isOutgoingOnly())
@@ -320,7 +320,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         Expanded(child: ConnectionPage()),
         if (!bind.isOutgoingOnly()) Obx(() => buildHelpCards(stateGlobal.updateUrl.value)),
       ]),
-    ));
+    )));
   }
 
   buildIDBoard(BuildContext context) {
