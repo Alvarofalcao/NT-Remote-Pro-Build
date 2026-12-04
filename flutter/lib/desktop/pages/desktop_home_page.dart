@@ -64,7 +64,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       children: [
         if (!isIncomingOnly)
           Container(
-            height: 64,
+            height: 82,
             padding: const EdgeInsets.symmetric(horizontal: 20),
             decoration: const BoxDecoration(
               gradient: LinearGradient(colors: [Color(0xFF071B36), Color(0xFF0759B8), Color(0xFF071B36)]),
@@ -75,9 +75,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 const SizedBox(width: 12),
                 const Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text('NT Desk', style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.bold)), Text('Professional Edition', style: TextStyle(color: Colors.white70, fontSize: 12))]),
                 const SizedBox(width: 20),
-                const Expanded(child: Text('Acesso remoto inteligente, seguro e sem fronteiras.',
+                const Expanded(child: Text('Acesso Remoto Profissional, Seguro e Corporativo',
                     textAlign: TextAlign.center, overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: Colors.white, fontSize: 14))),
+                    style: TextStyle(color: Colors.white, fontSize: 20))),
+                if (MediaQuery.of(context).size.width >= 1100) const Padding(padding: EdgeInsets.only(left: 20), child: Text('NT INFORMÁTICA\nE TECNOLOGIA', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 14))),
               ],
             ),
           ),
@@ -96,8 +97,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   Widget _ntCorporateSidebar(BuildContext context) {
     return Container(
-      width: 220,
-      color: const Color(0xFF071B36),
+      width: MediaQuery.of(context).size.width >= 1200 ? 240 : 190,
+      decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF071B36), Color(0xFF063B76), Color(0xFF071B36)])),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -129,7 +130,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
       child: Material(
-        color: const Color(0xFF123F70),
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(8),
         child: ListTile(
           dense: true,
@@ -293,8 +294,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   }
 
   buildRightPane(BuildContext context) {
-    return Container(
-      color: Theme.of(context).scaffoldBackgroundColor,
+    return Theme(
+      data: ThemeData.light().copyWith(colorScheme: const ColorScheme.light(primary: Color(0xFF0759B8), surface: Colors.white)),
+      child: Container(
+      color: const Color(0xFFF1F6FB),
       child: Column(children: [
         if (!bind.isOutgoingOnly())
           ChangeNotifierProvider.value(
@@ -317,7 +320,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         Expanded(child: ConnectionPage()),
         if (!bind.isOutgoingOnly()) Obx(() => buildHelpCards(stateGlobal.updateUrl.value)),
       ]),
-    );
+    ));
   }
 
   buildIDBoard(BuildContext context) {
