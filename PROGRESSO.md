@@ -84,3 +84,8 @@
 - f6872cb: evita preencher ID local como destino e bloqueia autoconexão no botão principal; superfície branca atrás da lista real, sem comprovar renderização.
 - CI: [].
 - Pendente diagnóstico nativo, captura Windows, logo, atualização e homologação integral. Não liberar comercialmente.
+
+## Correção de extensões do tema
+- b4141c81: restaurado MyTheme.lightTheme com extensões ColorThemeExtension e TabbarTheme usadas pela lista de computadores. Possível causa da área cinza; confirmar em execução.
+- CI: [{"id":47316788856,"name":"NT Desk Windows x64 - b4141c810b4302e94000aceede45617befbcf1ec","status":"queued","conclusion":null,"run_number":33,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47316788856/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47316788856/logs","workflow_id":437540615}].
+- Não houve teste Windows; senha nativa, servidor, ícone e fidelidade visual seguem pendentes.
