@@ -37,3 +37,8 @@
 - 83bafc9: validação de tamanho e cabeçalhos PE/MSI antes de gerar checksums e ZIP.
 - Estado consultado do workflow: []. Lista vazia não comprova execução nem falha.
 - Testes funcionais Windows, servidor ativo e integração integral do ícone continuam pendentes.
+
+## Limites de espera do monitoramento
+- 5dcaa8c7: timeout de 5 s para status, 3 s para tipo de servidor e validação de status inteiro. Timeout não cancela necessariamente a operação nativa; validar chamadas pendentes em Windows.
+- CI consultada: []. Sem confirmação de novo artefato.
+- Prioridades restantes: homologação de sessões, integração do ICO oficial, fidelidade do painel, instalação e servidor próprio ativo.
