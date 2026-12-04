@@ -107,3 +107,10 @@
 - 60eb5eea: getter de senha inicializa worker IPC autoritativo mesmo sem hook de status. Não gera senha local fictícia.
 - CI: [].
 - Confirmar resposta IPC do daemon e autenticação em dois Windows; usuário ainda relata senha ausente.
+
+## Recuperação do host portátil
+- fdb2db5c: teste real MSI de instalação e remoção no CI.
+- eab43fb0: nova tentativa de inicialização após falha do listener IPC local, sem contornar autenticação.
+- Screenshot do usuário confirma lista de computadores restaurada, senha ausente, status indisponível, aviso de atualização e identidade visual incompleta.
+- CI: [{"id":47386565314,"name":"NT Desk Windows x64 - eab43fb056d99595e715c3ad4579deda98dd7b9a","status":"in_progress","conclusion":null,"run_number":40,"jobs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47386565314/jobs","logs_url":"https://api.github.com/repos/Alvarofalcao/NT-Remote-Pro-Build/actions/runs/47386565314/logs","workflow_id":437540615}].
+- Não homologado: teste Windows real e ZIP atualizado pendentes.
